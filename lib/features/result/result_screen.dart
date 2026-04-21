@@ -6,9 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:coffee_ai/core/constants.dart';
-import 'package:coffee_ai/widgets/cafe_comparison_slider.dart';
-import 'package:coffee_ai/widgets/glow_button.dart';
+import 'package:exterior_ai/core/constants.dart';
+import 'package:exterior_ai/widgets/exterior_comparison_slider.dart';
+import 'package:exterior_ai/widgets/glow_button.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:dio/dio.dart';
@@ -113,13 +113,13 @@ class _ResultScreenState extends State<ResultScreen>
         options: Options(responseType: ResponseType.bytes),
       );
       final temp = await getTemporaryDirectory();
-      final path = '${temp.path}/cafe_ai_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      final path = '${temp.path}/exterior_ai_${DateTime.now().millisecondsSinceEpoch}.jpg';
       final file = File(path);
       await file.writeAsBytes(response.data);
       
       await Share.shareXFiles(
         [XFile(path)],
-        text: 'Check out my cafe redesign with Cafe AI! ☕✨ #CafeAI',
+        text: 'Check out my exterior redesign with Exterior AI! 🏠✨ #ExteriorAI',
       );
     } catch (e) {
       debugPrint('Error sharing: $e');
@@ -147,7 +147,7 @@ class _ResultScreenState extends State<ResultScreen>
       final result = await ImageGallerySaver.saveImage(
         Uint8List.fromList(response.data),
         quality: 100,
-        name: "CafeAI_${DateTime.now().millisecondsSinceEpoch}",
+        name: "ExteriorAI_${DateTime.now().millisecondsSinceEpoch}",
       );
 
       if (result['isSuccess'] == true) {
@@ -255,7 +255,7 @@ class _ResultScreenState extends State<ResultScreen>
                   HapticFeedback.mediumImpact();
                   setState(() => _isImmersiveMode = !_isImmersiveMode);
                 },
-                child: CafeComparisonSlider(
+                child: ExteriorComparisonSlider(
                   localBeforeImagePath: widget.localImagePath,
                   afterImageUrl: widget.resultImageUrl,
                   height: double.infinity,

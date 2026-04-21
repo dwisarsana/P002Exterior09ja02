@@ -6,18 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:coffee_ai/mock/mock_moods.dart';
-import 'package:coffee_ai/widgets/ambience_slider.dart';
-import 'package:coffee_ai/widgets/cinematic_fade_switcher.dart';
-import 'package:coffee_ai/widgets/glow_button.dart';
-import 'package:coffee_ai/widgets/mood_selector_tile.dart';
-import 'package:coffee_ai/widgets/warm_glass_container.dart';
-import 'package:coffee_ai/widgets/step_progress_indicator.dart';
-import 'package:coffee_ai/widgets/style_option_card.dart';
-import 'package:coffee_ai/widgets/processing_particle_effect.dart';
-import 'package:coffee_ai/features/result/result_screen.dart';
-import 'package:coffee_ai/replicate_nano_banana_service_multi.dart';
-import 'package:coffee_ai/src/constant.dart';
+import 'package:exterior_ai/mock/mock_moods.dart';
+import 'package:exterior_ai/widgets/ambience_slider.dart';
+import 'package:exterior_ai/widgets/cinematic_fade_switcher.dart';
+import 'package:exterior_ai/widgets/glow_button.dart';
+import 'package:exterior_ai/widgets/mood_selector_tile.dart';
+import 'package:exterior_ai/widgets/warm_glass_container.dart';
+import 'package:exterior_ai/widgets/step_progress_indicator.dart';
+import 'package:exterior_ai/widgets/style_option_card.dart';
+import 'package:exterior_ai/widgets/processing_particle_effect.dart';
+import 'package:exterior_ai/features/result/result_screen.dart';
+import 'package:exterior_ai/replicate_nano_banana_service_multi.dart';
+import 'package:exterior_ai/src/constant.dart';
 
 class ProductionScreen extends StatefulWidget {
   const ProductionScreen({super.key});
@@ -38,7 +38,7 @@ class _ProductionScreenState extends State<ProductionScreen>
 
   // Step 2
   String? _selectedMoodId;
-  CafeMood? get _selectedMood => _selectedMoodId != null
+  ExteriorMood? get _selectedMood => _selectedMoodId != null
       ? mockMoods.firstWhere(
           (m) => m.id == _selectedMoodId,
           orElse: () => mockMoods.first,
@@ -46,111 +46,104 @@ class _ProductionScreenState extends State<ProductionScreen>
       : null;
 
   // Step 3 - Detailed Interior Options
-  String _selectedFurnitureType = 'Wooden Rustic';
-  String _wallTexture = 'Exposed Brick';
-  String _lightingStyle = 'Warm Edison Bulbs';
-  String _colorPalette = 'Earth Tones';
-  String _seatingLayout = 'Mixed Cozy';
-  String _decorElements = 'Artisan Coffee Art';
-  String _plantStyle = 'Hanging Pothos';
-  String _ceilingStyle = 'Exposed Beams';
-  String _floorStyle = 'Aged Hardwood';
-  String _counterStyle = 'Live Edge Wood';
+  String _architectureStyle = 'Modern Farmhouse';
+  String _facadeMaterial = 'Horizontal Siding';
+  String _roofingType = 'Asphalt Shingles';
+  String _landscaping = 'Minimalist Zen';
+  String _outdoorFurniture = 'Wicker Lounge';
+  String _exteriorLighting = 'Warm Sconces';
+  String _windowStyle = 'Floor-to-Ceiling';
+  String _drivewayPathway = 'Poured Concrete';
+  String _frontDoorStyle = 'Classic Wood';
+  String _fencingBoundaries = 'White Picket';
   double _ambienceIntensity = 0.5;
   double _naturalLightLevel = 0.7;
   double _vintageLevel = 0.3;
 
   final Map<String, List<StyleOption>> _styleCategories = {
-    'Furniture Style': [
-      StyleOption('Wooden Rustic', Icons.weekend, '🪵', 'Handcrafted wooden tables with natural grain and warm patina'),
-      StyleOption('Minimal Modern', Icons.view_agenda, '🔲', 'Clean lines, matte finishes, Scandinavian-inspired simplicity'),
-      StyleOption('Vintage European', Icons.chair, '🪑', 'Ornate bistro chairs, marble tops, Parisian charm'),
-      StyleOption('Industrial Metal', Icons.factory, '⚙️', 'Steel frames, riveted details, raw mechanical beauty'),
-      StyleOption('Soft Sofa Lounge', Icons.airline_seat_recline_normal, '🛋️', 'Plush velvet sofas, deep cushions, living room comfort'),
-      StyleOption('Japanese Minimalist', Icons.spa, '🎋', 'Low tables, tatami elements, zen simplicity'),
-      StyleOption('Mid-Century Modern', Icons.event_seat, '💺', 'Iconic 60s silhouettes, tapered legs, retro elegance'),
-      StyleOption('Bohemian Eclectic', Icons.auto_awesome, '🎨', 'Mixed patterns, colorful textiles, global influences'),
+    'Architecture Style': [
+      StyleOption('Modern Farmhouse', Icons.home, '🏡', 'White siding, dark trim, and metal roof accents'),
+      StyleOption('Craftsman', Icons.handyman, '🔨', 'Low-pitched roof, tapered columns, and earthy colors'),
+      StyleOption('Mid-Century Modern', Icons.architecture, '📐', 'Flat planes, large windows, and integration with nature'),
+      StyleOption('Tudor', Icons.castle, '🏰', 'Steeply pitched roofs, half-timbering, and brick'),
+      StyleOption('Mediterranean', Icons.wb_sunny, '🌞', 'Stucco exterior, red tile roofs, and arched windows'),
+      StyleOption('Contemporary', Icons.domain, '🏢', 'Clean lines, asymmetrical shapes, and large glass elements'),
+      StyleOption('Colonial', Icons.account_balance, '🏛️', 'Symmetrical facade, multi-pane windows, and classic columns'),
     ],
-    'Wall Treatment': [
-      StyleOption('Exposed Brick', Icons.grid_on, '🧱', 'Raw red brick with weathered mortar, urban loft character'),
-      StyleOption('Warm Plaster', Icons.format_paint, '🎨', 'Hand-troweled plaster in terracotta or sand tones'),
-      StyleOption('Concrete Neutral', Icons.square, '🏗️', 'Polished concrete with subtle aggregate texture'),
-      StyleOption('Wooden Panel', Icons.view_column, '🪵', 'Reclaimed wood planks with natural variation'),
-      StyleOption('Gallery White', Icons.crop_square, '🖼️', 'Clean white walls perfect for art display'),
-      StyleOption('Dark Moody', Icons.dark_mode, '🌑', 'Deep charcoal or navy, dramatic and intimate'),
-      StyleOption('Botanical Wallpaper', Icons.local_florist, '🌿', 'Lush tropical or botanical print feature wall'),
-      StyleOption('Textured Stone', Icons.landscape, '🪨', 'Natural stone veneer, earthy and grounding'),
+    'Facade Material': [
+      StyleOption('Horizontal Siding', Icons.horizontal_split, '📏', 'Classic lap siding in natural tones'),
+      StyleOption('Brick Veneer', Icons.grid_on, '🧱', 'Traditional red or painted brick exterior'),
+      StyleOption('Stucco', Icons.format_paint, '🎨', 'Smooth or textured plaster finish'),
+      StyleOption('Stone Cladding', Icons.landscape, '🪨', 'Natural or cultured stone accents'),
+      StyleOption('Board and Batten', Icons.view_day, '🪵', 'Vertical wood paneling for rustic charm'),
+      StyleOption('Corrugated Metal', Icons.waves, '⛓️', 'Industrial metal panels for a modern look'),
+      StyleOption('Shou Sugi Ban', Icons.local_fire_department, '🔥', 'Charred wood siding for a striking dark facade'),
     ],
-    'Lighting Design': [
-      StyleOption('Warm Edison Bulbs', Icons.lightbulb, '💡', 'Exposed filament bulbs on fabric cords, amber glow'),
-      StyleOption('Pendant Clusters', Icons.light, '🔮', 'Grouped glass pendants at varying heights'),
-      StyleOption('Hidden Cove Lighting', Icons.wb_twilight, '✨', 'Indirect LED strips in ceiling coves, soft wash'),
-      StyleOption('Lantern & Candle', Icons.local_fire_department, '🕯️', 'Metal lanterns with real or LED candles'),
-      StyleOption('Neon Accent', Icons.flash_on, '💜', 'Custom neon signs with motivational coffee quotes'),
-      StyleOption('Skylight Natural', Icons.wb_sunny, '☀️', 'Maximized natural light through skylights'),
-      StyleOption('Paper Lanterns', Icons.bubble_chart, '🏮', 'Delicate paper or rice lanterns, Asian-inspired'),
-      StyleOption('Track Spotlights', Icons.highlight, '🔦', 'Directional spots highlighting art and textures'),
+    'Roofing Type': [
+      StyleOption('Asphalt Shingles', Icons.roofing, '🏠', 'Classic and versatile roofing material'),
+      StyleOption('Metal Seam', Icons.horizontal_rule, '🛡️', 'Durable standing seam metal roof'),
+      StyleOption('Terracotta Tiles', Icons.circle, '🟤', 'Curved clay tiles for Mediterranean style'),
+      StyleOption('Slate Tiles', Icons.rectangle, '⬛', 'Natural stone tiles for an elegant finish'),
+      StyleOption('Wood Shakes', Icons.nature, '🪵', 'Rustic wooden shingles with natural texture'),
+      StyleOption('Flat Roof', Icons.horizontal_distribute, '📏', 'Modern flat roof often with a parapet'),
+      StyleOption('Green Roof', Icons.grass, '🌿', 'Eco-friendly roof covered with vegetation'),
     ],
-    'Color Palette': [
-      StyleOption('Earth Tones', Icons.palette, '🤎', 'Warm browns, terracotta, olive, and cream'),
-      StyleOption('Monochrome', Icons.contrast, '🖤', 'Sophisticated blacks, whites, and grays'),
-      StyleOption('Sage & Sand', Icons.grass, '🌿', 'Muted greens with sandy neutrals, calming'),
-      StyleOption('Dusty Rose', Icons.favorite, '🌸', 'Soft pinks, blush tones with gold accents'),
-      StyleOption('Ocean Breeze', Icons.water, '🌊', 'Coastal blues, seafoam, and driftwood tones'),
-      StyleOption('Sunset Warm', Icons.wb_twilight, '🌅', 'Orange, amber, golden yellow, fiery red'),
-      StyleOption('Forest Deep', Icons.forest, '🌲', 'Deep greens, moss, bark brown, mushroom'),
-      StyleOption('Nordic Cool', Icons.ac_unit, '❄️', 'Pale blues, white birch, light gray, ice'),
+    'Landscaping': [
+      StyleOption('Minimalist Zen', Icons.spa, '🎋', 'Clean gravel paths, simple plantings, and boulders'),
+      StyleOption('Lush Tropical', Icons.park, '🌴', 'Dense foliage, palm trees, and vibrant flowers'),
+      StyleOption('Desert Oasis', Icons.wb_sunny, '🌵', 'Cacti, succulents, and drought-tolerant plants'),
+      StyleOption('English Garden', Icons.local_florist, '🌹', 'Structured hedges, blooming roses, and manicured lawns'),
+      StyleOption('Wild Meadow', Icons.grass, '🌾', 'Native grasses and wildflowers for a natural look'),
+      StyleOption('Modern Geometric', Icons.category, '🔲', 'Structured planters, straight lines, and precise pruning'),
+      StyleOption('No Landscaping', Icons.block, '❌', 'Bare exterior with no plants'),
     ],
-    'Seating Layout': [
-      StyleOption('Mixed Cozy', Icons.groups, '👥', 'Variety of 2-tops, group tables, and lounge areas'),
-      StyleOption('Bar Counter Focus', Icons.table_bar, '🍸', 'Long bar with stools facing the barista show'),
-      StyleOption('Window Nooks', Icons.window, '🪟', 'Intimate window-side seats with cushions'),
-      StyleOption('Communal Tables', Icons.table_restaurant, '🤝', 'Large shared tables for community feel'),
-      StyleOption('Private Pods', Icons.meeting_room, '🫣', 'Semi-enclosed booths for privacy and focus'),
-      StyleOption('Outdoor Terrace', Icons.deck, '🌤️', 'Al fresco seating with umbrellas or pergola'),
+    'Outdoor Furniture': [
+      StyleOption('Wicker Lounge', Icons.chair_alt, '🛋️', 'Cozy woven rattan seating with plush cushions'),
+      StyleOption('Modern Metal', Icons.deck, '🪑', 'Sleek aluminum or steel chairs and tables'),
+      StyleOption('Rustic Wood', Icons.event_seat, '🪵', 'Heavy timber benches and Adirondack chairs'),
+      StyleOption('Hammock & Swings', Icons.airline_seat_flat, '🛏️', 'Relaxing suspended seating'),
+      StyleOption('Fire Pit Circular', Icons.local_fire_department, '🔥', 'Curved seating arranged around a central fire pit'),
+      StyleOption('Dining Set', Icons.table_restaurant, '🍽️', 'Large outdoor table with matching chairs'),
     ],
-    'Decor & Details': [
-      StyleOption('Artisan Coffee Art', Icons.coffee, '☕', 'Vintage coffee posters, bean displays, brewing art'),
-      StyleOption('Book Wall Library', Icons.menu_book, '📚', 'Floor-to-ceiling bookshelves, reading nook'),
-      StyleOption('Vinyl & Music', Icons.music_note, '🎵', 'Record player corner, album art on walls'),
-      StyleOption('Ceramic & Pottery', Icons.emoji_objects, '🏺', 'Handmade mugs displayed, artisan pottery'),
-      StyleOption('Travel & Maps', Icons.map, '🗺️', 'World maps, vintage suitcases, passport stamps'),
-      StyleOption('Minimalist Zen', Icons.self_improvement, '🧘', 'Clean surfaces, single statement pieces'),
-      StyleOption('Chalkboard Menu', Icons.edit, '📝', 'Hand-lettered chalk menus and daily specials'),
-      StyleOption('Photography Wall', Icons.photo_camera, '📸', 'Black and white photography gallery'),
+    'Exterior Lighting': [
+      StyleOption('Warm Sconces', Icons.lightbulb, '💡', 'Wall-mounted fixtures flanking doors and windows'),
+      StyleOption('Path Lights', Icons.linear_scale, '🛤️', 'Low-level lighting guiding walkways'),
+      StyleOption('Security Floodlights', Icons.highlight, '🔦', 'Bright motion-activated lights'),
+      StyleOption('String Lights', Icons.bubble_chart, '✨', 'Festive overhead cafe-style lights'),
+      StyleOption('Landscape Uplighting', Icons.arrow_upward, '⬆️', 'Ground lights highlighting trees and architectural features'),
+      StyleOption('Modern LED Strips', Icons.horizontal_rule, '📏', 'Sleek linear lighting accentuating edges'),
     ],
-    'Plants & Greenery': [
-      StyleOption('Hanging Pothos', Icons.yard, '🌿', 'Cascading vines from ceiling hooks and shelves'),
-      StyleOption('Succulent Garden', Icons.local_florist, '🪴', 'Table-top succulent arrangements in ceramic pots'),
-      StyleOption('Vertical Garden', Icons.grid_view, '🌱', 'Living wall of herbs and ferns, dramatic focal point'),
-      StyleOption('Fiddle Leaf Statement', Icons.park, '🌳', 'Large fiddle leaf fig trees as natural sculptures'),
-      StyleOption('Dried Botanicals', Icons.eco, '🌾', 'Pampas grass, dried eucalyptus, preserved arrangements'),
-      StyleOption('Herb Window Box', Icons.grass, '🌿', 'Fresh herbs growing in window planters'),
-      StyleOption('No Plants', Icons.block, '❌', 'Clean, plant-free aesthetic'),
+    'Window Style': [
+      StyleOption('Floor-to-Ceiling', Icons.window, '🪟', 'Massive glass panels blurring indoor and outdoor'),
+      StyleOption('Multi-Pane Traditional', Icons.grid_view, '🖼️', 'Classic divided light windows'),
+      StyleOption('Arch Top', Icons.architecture, '🏛️', 'Elegant windows with curved tops'),
+      StyleOption('Casement', Icons.open_in_browser, '🚪', 'Side-hinged windows that open outward'),
+      StyleOption('Black Frame Modern', Icons.check_box_outline_blank, '⬛', 'Sleek dark window frames providing contrast'),
+      StyleOption('Skylights', Icons.wb_sunny, '☀️', 'Roof windows letting in natural light'),
     ],
-    'Ceiling Treatment': [
-      StyleOption('Exposed Beams', Icons.view_stream, '🪵', 'Rustic wooden beams showing architectural bones'),
-      StyleOption('Tin Tiles', Icons.grid_4x4, '✨', 'Pressed tin ceiling tiles, vintage character'),
-      StyleOption('Open Ductwork', Icons.air, '🔧', 'Exposed HVAC ducts painted matte black'),
-      StyleOption('Fabric Draping', Icons.curtains, '🎪', 'Flowing fabric canopy, bohemian market feel'),
-      StyleOption('Clean White', Icons.crop_square, '⬜', 'Simple painted ceiling, focus on furnishings'),
-      StyleOption('Green Canopy', Icons.forest, '🌿', 'Trailing plants creating a natural ceiling garden'),
+    'Driveway & Pathway': [
+      StyleOption('Poured Concrete', Icons.format_color_fill, '🏗️', 'Clean and seamless concrete surface'),
+      StyleOption('Cobblestone', Icons.grid_on, '🪨', 'Charming irregular stone pavers'),
+      StyleOption('Gravel', Icons.grain, '🪨', 'Loose stone crunching underfoot'),
+      StyleOption('Brick Pavers', Icons.apps, '🧱', 'Classic red brick arranged in patterns'),
+      StyleOption('Stepping Stones', Icons.more_horiz, '👣', 'Individual stones set into grass or gravel'),
+      StyleOption('Stamped Concrete', Icons.texture, '🎨', 'Concrete textured to look like stone or brick'),
     ],
-    'Floor Material': [
-      StyleOption('Aged Hardwood', Icons.view_module, '🪵', 'Wide plank hardwood with rich patina and character'),
-      StyleOption('Patterned Tile', Icons.view_quilt, '🔷', 'Moroccan or geometric cement tiles, statement floor'),
-      StyleOption('Polished Concrete', Icons.square, '🏗️', 'Sealed concrete with subtle shine, industrial clean'),
-      StyleOption('Herringbone Parquet', Icons.view_list, '🔶', 'Classic herringbone pattern in warm oak tones'),
-      StyleOption('Terracotta Rustic', Icons.circle, '🟤', 'Hand-fired clay tiles, Mediterranean warmth'),
-      StyleOption('Dark Slate', Icons.rectangle, '⬛', 'Natural slate stone, moody and sophisticated'),
+    'Front Door Style': [
+      StyleOption('Classic Wood', Icons.door_front_door, '🚪', 'Solid timber door with paneling'),
+      StyleOption('Modern Glass', Icons.sensor_door, '🪟', 'Sleek door with large frosted or clear glass panels'),
+      StyleOption('Double Doors', Icons.meeting_room, '🚪', 'Grand entrance with two matching doors'),
+      StyleOption('Bold Painted', Icons.format_paint, '🎨', 'Vibrantly colored door for a pop of personality'),
+      StyleOption('Rustic Farmhouse', Icons.house, '🪵', 'Barn-style door with iron hardware'),
+      StyleOption('Arched Door', Icons.architecture, '🏛️', 'Custom curved top door'),
     ],
-    'Counter & Bar Style': [
-      StyleOption('Live Edge Wood', Icons.nature, '🪵', 'Natural edge slab counter showing raw wood beauty'),
-      StyleOption('Marble Elegance', Icons.diamond, '💎', 'Carrara or Calacatta marble, luxurious veining'),
-      StyleOption('Copper Top', Icons.blur_circular, '🟤', 'Hammered copper surface developing patina over time'),
-      StyleOption('Concrete Pour', Icons.view_agenda, '🏗️', 'Poured concrete with aggregate, modern industrial'),
-      StyleOption('Butcher Block', Icons.grid_on, '🔲', 'Thick maple butcher block, warm and functional'),
-      StyleOption('Ceramic Tile Mosaic', Icons.apps, '🟦', 'Hand-laid tile mosaic with artisan patterns'),
+    'Fencing & Boundaries': [
+      StyleOption('White Picket', Icons.fence, '🏡', 'Classic low wooden fence'),
+      StyleOption('Privacy Wood', Icons.view_stream, '🪵', 'Tall solid wood fence for seclusion'),
+      StyleOption('Wrought Iron', Icons.format_align_justify, '⛓️', 'Elegant and durable metal fencing'),
+      StyleOption('Modern Horizontal', Icons.horizontal_split, '📏', 'Contemporary fence with horizontal wood slats'),
+      StyleOption('Stone Wall', Icons.landscape, '🪨', 'Sturdy natural stone boundary'),
+      StyleOption('Hedge Wall', Icons.forest, '🌿', 'Living boundary of dense shrubs'),
     ],
   };
 
@@ -164,7 +157,7 @@ class _ProductionScreenState extends State<ProductionScreen>
     {'text': 'Balancing warm tones & shadows...', 'icon': '🎨'},
     {'text': 'Layering texture details...', 'icon': '✨'},
     {'text': 'Enhancing atmospheric depth...', 'icon': '💡'},
-    {'text': 'Crafting your dream café...', 'icon': '☕'},
+    {'text': 'Crafting your dream café...', 'icon': '🏠'},
   ];
 
   late AnimationController _bgAnimController;
@@ -392,19 +385,19 @@ class _ProductionScreenState extends State<ProductionScreen>
     );
 
     // --- Build prompt from user selections ---
-    final prompt = ReplicateNanoBananaService.buildCoffeeshopPrompt(
+    final prompt = ReplicateNanoBananaService.buildExteriorPrompt(
       config: {
         'mood': _selectedMood?.name ?? 'Warm Cozy',
-        'furniture_style': _selectedFurnitureType,
-        'wall_treatment': _wallTexture,
-        'lighting_design': _lightingStyle,
-        'color_palette': _colorPalette,
-        'seating_layout': _seatingLayout,
-        'decor_elements': _decorElements,
-        'plant_style': _plantStyle,
-        'ceiling_style': _ceilingStyle,
-        'floor_style': _floorStyle,
-        'counter_style': _counterStyle,
+        'Architecture Style': _architectureStyle,
+        'Facade Material': _facadeMaterial,
+        'Roofing Type': _roofingType,
+        'Landscaping': _landscaping,
+        'Outdoor Furniture': _outdoorFurniture,
+        'Exterior Lighting': _exteriorLighting,
+        'Window Style': _windowStyle,
+        'Driveway & Pathway': _drivewayPathway,
+        'Front Door Style': _frontDoorStyle,
+        'Fencing & Boundaries': _fencingBoundaries,
         'ambience_intensity': _ambienceIntensity,
         'natural_light_level': _naturalLightLevel,
         'vintage_level': _vintageLevel,
@@ -444,7 +437,7 @@ class _ProductionScreenState extends State<ProductionScreen>
           pageBuilder: (context, animation, secondaryAnimation) => ResultScreen(
             localImagePath: _selectedImageFile!.path,
             resultImageUrl: resultUrl,
-            styleName: _selectedFurnitureType,
+            styleName: _architectureStyle,
             moodName: _selectedMood?.name ?? 'Golden Hour',
             details: _buildSelectedDetails(),
           ),
@@ -483,16 +476,16 @@ class _ProductionScreenState extends State<ProductionScreen>
 
   Map<String, String> _buildSelectedDetails() {
     return {
-      'Furniture': _selectedFurnitureType,
-      'Wall': _wallTexture,
-      'Lighting': _lightingStyle,
-      'Colors': _colorPalette,
-      'Seating': _seatingLayout,
-      'Decor': _decorElements,
-      'Plants': _plantStyle,
-      'Ceiling': _ceilingStyle,
-      'Floor': _floorStyle,
-      'Counter': _counterStyle,
+      'Architecture': _architectureStyle,
+      'Facade': _facadeMaterial,
+      'Roofing': _roofingType,
+      'Landscaping': _landscaping,
+      'Furniture': _outdoorFurniture,
+      'Lighting': _exteriorLighting,
+      'Windows': _windowStyle,
+      'Driveway': _drivewayPathway,
+      'Door': _frontDoorStyle,
+      'Fencing': _fencingBoundaries,
     };
   }
 
@@ -1269,91 +1262,91 @@ class _ProductionScreenState extends State<ProductionScreen>
           // Each style category section
           _buildStyleSection(
             context,
-            title: '🪑 Furniture Style',
-            categoryKey: 'Furniture Style',
-            selectedValue: _selectedFurnitureType,
-            onSelect: (v) => setState(() => _selectedFurnitureType = v),
+            title: '🏡 Architecture Style',
+            categoryKey: 'Architecture Style',
+            selectedValue: _architectureStyle,
+            onSelect: (v) => setState(() => _architectureStyle = v),
             delay: 0,
           ),
 
           _buildStyleSection(
             context,
-            title: '🧱 Wall Treatment',
-            categoryKey: 'Wall Treatment',
-            selectedValue: _wallTexture,
-            onSelect: (v) => setState(() => _wallTexture = v),
+            title: '🧱 Facade Material',
+            categoryKey: 'Facade Material',
+            selectedValue: _facadeMaterial,
+            onSelect: (v) => setState(() => _facadeMaterial = v),
             delay: 50,
           ),
 
           _buildStyleSection(
             context,
-            title: '💡 Lighting Design',
-            categoryKey: 'Lighting Design',
-            selectedValue: _lightingStyle,
-            onSelect: (v) => setState(() => _lightingStyle = v),
+            title: '🏠 Roofing Type',
+            categoryKey: 'Roofing Type',
+            selectedValue: _roofingType,
+            onSelect: (v) => setState(() => _roofingType = v),
             delay: 100,
           ),
 
           _buildStyleSection(
             context,
-            title: '🎨 Color Palette',
-            categoryKey: 'Color Palette',
-            selectedValue: _colorPalette,
-            onSelect: (v) => setState(() => _colorPalette = v),
+            title: '🌿 Landscaping',
+            categoryKey: 'Landscaping',
+            selectedValue: _landscaping,
+            onSelect: (v) => setState(() => _landscaping = v),
             delay: 150,
           ),
 
           _buildStyleSection(
             context,
-            title: '👥 Seating Layout',
-            categoryKey: 'Seating Layout',
-            selectedValue: _seatingLayout,
-            onSelect: (v) => setState(() => _seatingLayout = v),
+            title: '🛋️ Outdoor Furniture',
+            categoryKey: 'Outdoor Furniture',
+            selectedValue: _outdoorFurniture,
+            onSelect: (v) => setState(() => _outdoorFurniture = v),
             delay: 200,
           ),
 
           _buildStyleSection(
             context,
-            title: '☕ Decor & Details',
-            categoryKey: 'Decor & Details',
-            selectedValue: _decorElements,
-            onSelect: (v) => setState(() => _decorElements = v),
+            title: '💡 Exterior Lighting',
+            categoryKey: 'Exterior Lighting',
+            selectedValue: _exteriorLighting,
+            onSelect: (v) => setState(() => _exteriorLighting = v),
             delay: 250,
           ),
 
           _buildStyleSection(
             context,
-            title: '🌿 Plants & Greenery',
-            categoryKey: 'Plants & Greenery',
-            selectedValue: _plantStyle,
-            onSelect: (v) => setState(() => _plantStyle = v),
+            title: '🪟 Window Style',
+            categoryKey: 'Window Style',
+            selectedValue: _windowStyle,
+            onSelect: (v) => setState(() => _windowStyle = v),
             delay: 300,
           ),
 
           _buildStyleSection(
             context,
-            title: '🪵 Ceiling Treatment',
-            categoryKey: 'Ceiling Treatment',
-            selectedValue: _ceilingStyle,
-            onSelect: (v) => setState(() => _ceilingStyle = v),
+            title: '🛣️ Driveway & Pathway',
+            categoryKey: 'Driveway & Pathway',
+            selectedValue: _drivewayPathway,
+            onSelect: (v) => setState(() => _drivewayPathway = v),
             delay: 350,
           ),
 
           _buildStyleSection(
             context,
-            title: '🔷 Floor Material',
-            categoryKey: 'Floor Material',
-            selectedValue: _floorStyle,
-            onSelect: (v) => setState(() => _floorStyle = v),
+            title: '🚪 Front Door Style',
+            categoryKey: 'Front Door Style',
+            selectedValue: _frontDoorStyle,
+            onSelect: (v) => setState(() => _frontDoorStyle = v),
             delay: 400,
           ),
 
           _buildStyleSection(
             context,
-            title: '💎 Counter & Bar Style',
-            categoryKey: 'Counter & Bar Style',
-            selectedValue: _counterStyle,
-            onSelect: (v) => setState(() => _counterStyle = v),
+            title: '🏡 Fencing & Boundaries',
+            categoryKey: 'Fencing & Boundaries',
+            selectedValue: _fencingBoundaries,
+            onSelect: (v) => setState(() => _fencingBoundaries = v),
             delay: 450,
           ),
 
@@ -1564,7 +1557,7 @@ class _ProductionScreenState extends State<ProductionScreen>
             child: Row(
               children: [
                 Text(
-                  _selectedMood?.icon ?? '☕',
+                  _selectedMood?.icon ?? '🏠',
                   style: const TextStyle(fontSize: 40),
                 ),
                 const Gap(16),
@@ -1755,7 +1748,7 @@ class _ProductionScreenState extends State<ProductionScreen>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Animated coffee cup icon
+                // Animated exterior icon
                 Container(
                   width: 100,
                   height: 100,

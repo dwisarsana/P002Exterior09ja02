@@ -1,5 +1,5 @@
 // lib/features/splash/splash_screen.dart
-// Cafe AI — Splash Screen (Enhanced UI)
+// Exterior AI — Splash Screen (Enhanced UI)
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -20,7 +20,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
-  String _loadingText = 'Starting Cafe AI...';
+  String _loadingText = 'Starting Exterior AI...';
   int _loadingStep = 0;
 
   late final AnimationController _logoScale;
@@ -146,7 +146,7 @@ class _SplashScreenState extends State<SplashScreen>
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: AppTheme.espressoBackground,
+      backgroundColor: AppTheme.deepNightBackground,
       body: Stack(
         children: [
           // ── Layer 1: Multi-layer ambient glow ──
@@ -156,7 +156,7 @@ class _SplashScreenState extends State<SplashScreen>
               builder: (_, __) => CustomPaint(
                 painter: _MultiGlowPainter(
                   progress: _shimmer.value,
-                  color: AppTheme.caramelBrown,
+                  color: AppTheme.slateGray,
                 ),
               ),
             ),
@@ -169,7 +169,7 @@ class _SplashScreenState extends State<SplashScreen>
               builder: (_, __) => CustomPaint(
                 painter: _ParticlePainter(
                   progress: _particleCtrl.value,
-                  color: AppTheme.caramelBrown,
+                  color: AppTheme.slateGray,
                 ),
               ),
             ),
@@ -202,7 +202,7 @@ class _SplashScreenState extends State<SplashScreen>
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppTheme.caramelBrown.withOpacity(
+                              color: AppTheme.slateGray.withOpacity(
                                 0.06 +
                                     math
                                             .sin(_shimmer.value * math.pi * 2)
@@ -223,7 +223,7 @@ class _SplashScreenState extends State<SplashScreen>
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppTheme.caramelBrown.withOpacity(
+                              color: AppTheme.slateGray.withOpacity(
                                 0.12 +
                                     math
                                             .sin(_shimmer.value * math.pi * 2)
@@ -243,18 +243,18 @@ class _SplashScreenState extends State<SplashScreen>
                           borderRadius: BorderRadius.circular(26),
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.caramelBrown.withOpacity(0.4),
+                              color: AppTheme.slateGray.withOpacity(0.4),
                               blurRadius: 60,
                               spreadRadius: 4,
                             ),
                             BoxShadow(
-                              color: AppTheme.caramelBrown.withOpacity(0.15),
+                              color: AppTheme.slateGray.withOpacity(0.15),
                               blurRadius: 120,
                               spreadRadius: 20,
                             ),
                           ],
                           border: Border.all(
-                            color: AppTheme.caramelBrown.withOpacity(0.3),
+                            color: AppTheme.slateGray.withOpacity(0.3),
                             width: 1.5,
                           ),
                         ),
@@ -299,7 +299,7 @@ class _SplashScreenState extends State<SplashScreen>
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: AppTheme.caramelBrown,
+                              color: AppTheme.slateGray,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -330,7 +330,7 @@ class _SplashScreenState extends State<SplashScreen>
                             width: 4,
                             height: 4,
                             decoration: BoxDecoration(
-                              color: AppTheme.caramelBrown,
+                              color: AppTheme.slateGray,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -344,9 +344,9 @@ class _SplashScreenState extends State<SplashScreen>
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'SMART CAFE DESIGN',
+                        'SMART EXTERIOR DESIGN',
                         style: TextStyle(
-                          color: AppTheme.caramelBrown.withOpacity(0.7),
+                          color: AppTheme.slateGray.withOpacity(0.7),
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 4.0,
@@ -386,7 +386,7 @@ class _SplashScreenState extends State<SplashScreen>
                                       height: 3,
                                       decoration: BoxDecoration(
                                         color: filled
-                                            ? AppTheme.caramelBrown
+                                            ? AppTheme.slateGray
                                             : Colors.white.withOpacity(0.08),
                                         borderRadius: BorderRadius.circular(2),
                                       ),

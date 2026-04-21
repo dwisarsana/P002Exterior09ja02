@@ -5,7 +5,7 @@ class AppConstants {
   static const Duration animDurationFast = Duration(milliseconds: 350);
 
   // Shared Preferences Keys
-  static const String keySelectedCafeStyle = 'selected_cafe_style';
+  static const String keySelectedExteriorStyle = 'selected_exterior_style';
   static const String keySelectedLightMood = 'selected_light_mood';
   static const String keySelectedFurnitureType = 'selected_furniture_type';
   static const String keyWallTexture = 'wall_texture';
@@ -13,5 +13,5 @@ class AppConstants {
   static const String keyIsPremiumMock = 'is_premium_mock';
   static const String keyHistoryItems = 'history_items';
   static const String keyThemeMode = 'theme_mode';
-  static const String keyCafeMode = 'cafe_mode';
+  static const String keyExteriorMode = 'exterior_mode';
 }

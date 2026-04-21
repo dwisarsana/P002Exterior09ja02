@@ -2,10 +2,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
-import 'package:coffee_ai/mock/mock_cafe_styles.dart';
-import 'package:coffee_ai/widgets/cinematic_fade_switcher.dart';
-import 'package:coffee_ai/widgets/glow_button.dart';
-import 'package:coffee_ai/features/production/production_screen.dart';
+import 'package:exterior_ai/mock/mock_exterior_styles.dart';
+import 'package:exterior_ai/widgets/cinematic_fade_switcher.dart';
+import 'package:exterior_ai/widgets/glow_button.dart';
+import 'package:exterior_ai/features/production/production_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
       if (mounted) {
         setState(() {
-          _currentHeroIndex = (_currentHeroIndex + 1) % mockCafeStyles.length;
+          _currentHeroIndex = (_currentHeroIndex + 1) % mockExteriorStyles.length;
         });
       }
     });
@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final currentStyle = mockCafeStyles[_currentHeroIndex];
+    final currentStyle = mockExteriorStyles[_currentHeroIndex];
 
     return Scaffold(
       body: SafeArea(
@@ -180,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 scrollDirection: Axis.horizontal,
                 clipBehavior: Clip.none,
                 child: Row(
-                  children: mockCafeStyles.map((style) {
+                  children: mockExteriorStyles.map((style) {
                     return Padding(
                       padding: const EdgeInsets.only(right: 16.0),
                       child: GestureDetector(

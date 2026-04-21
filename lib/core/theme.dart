@@ -3,16 +3,16 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   // Colors
-  static const Color caramelBrown = Color(0xFFA67B5B);
-  static const Color latteBeige = Color(0xFFE3D5CA);
-  static const Color sunsetOrange = Color(0xFFEE964B);
+  static const Color slateGray = Color(0xFF708090);
+  static const Color sageGreen = Color(0xFF9DC183);
+  static const Color terracotta = Color(0xFFE2725B);
   
-  static const Color creamBackground = Color(0xFFFAF3E0);
-  static const Color espressoBackground = Color(0xFF2C241E);
-  static const Color espressoSurface = Color(0xFF3E3228);
+  static const Color softWhiteBackground = Color(0xFFF5F5F5);
+  static const Color deepNightBackground = Color(0xFF1E1E24);
+  static const Color nightSurface = Color(0xFF2B2B36);
 
-  static const Color textDark = Color(0xFF3E3228);
-  static const Color textLight = Color(0xFFE3D5CA);
+  static const Color textDark = Color(0xFF1E1E24);
+  static const Color textLight = Color(0xFFF5F5F5);
 
   // Text Styles
   static TextTheme _textTheme(bool isDark) {
@@ -52,36 +52,36 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    scaffoldBackgroundColor: creamBackground,
-    primaryColor: caramelBrown,
+    scaffoldBackgroundColor: softWhiteBackground,
+    primaryColor: slateGray,
     colorScheme: const ColorScheme.light(
-      primary: caramelBrown,
-      secondary: latteBeige,
-      tertiary: sunsetOrange,
-      surface: latteBeige,
+      primary: slateGray,
+      secondary: sageGreen,
+      tertiary: terracotta,
+      surface: softWhiteBackground,
       onPrimary: Colors.white,
       onSecondary: textDark,
       onSurface: textDark,
     ),
     textTheme: _textTheme(false),
-    iconTheme: const IconThemeData(color: caramelBrown),
+    iconTheme: const IconThemeData(color: slateGray),
   );
 
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: espressoBackground,
-    primaryColor: caramelBrown,
+    scaffoldBackgroundColor: deepNightBackground,
+    primaryColor: slateGray,
     colorScheme: const ColorScheme.dark(
-      primary: caramelBrown,
-      secondary: espressoSurface,
-      tertiary: sunsetOrange,
-      surface: espressoSurface,
+      primary: slateGray,
+      secondary: nightSurface,
+      tertiary: terracotta,
+      surface: nightSurface,
       onPrimary: Colors.white,
       onSecondary: textLight,
       onSurface: textLight,
     ),
     textTheme: _textTheme(true),
-    iconTheme: const IconThemeData(color: latteBeige),
+    iconTheme: const IconThemeData(color: sageGreen),
   );
 }

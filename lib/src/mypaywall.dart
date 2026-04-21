@@ -1,5 +1,5 @@
 // lib/src/mypaywall.dart
-// Cafe AI — Premium Paywall Screen
+// Exterior AI — Premium Paywall Screen
 
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
@@ -16,15 +16,15 @@ import 'constant.dart'
         kPrivacyPolicyUrl,
         kTermsOfUseUrl;
 
-class CafeAIPaywall extends StatefulWidget {
+class ExteriorAIPaywall extends StatefulWidget {
   final bool forceLoading;
-  const CafeAIPaywall({super.key, this.forceLoading = false});
+  const ExteriorAIPaywall({super.key, this.forceLoading = false});
 
   @override
-  State<CafeAIPaywall> createState() => _CafeAIPaywallState();
+  State<ExteriorAIPaywall> createState() => _ExteriorAIPaywallState();
 }
 
-class _CafeAIPaywallState extends State<CafeAIPaywall>
+class _ExteriorAIPaywallState extends State<ExteriorAIPaywall>
     with SingleTickerProviderStateMixin {
   Offerings? _offerings;
   StoreProduct? _token5;
@@ -123,7 +123,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
       if (isPro) {
         if (Navigator.canPop(context)) Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Welcome to Cafe AI Premium!')),
+          const SnackBar(content: Text('Welcome to Exterior AI Premium!')),
         );
       }
     } catch (e) {
@@ -198,7 +198,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    AppTheme.caramelBrown.withOpacity(0.18),
+                    AppTheme.slateGray.withOpacity(0.18),
                     const Color(0xFF0F1117),
                     const Color(0xFF0F1117),
                   ],
@@ -224,7 +224,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CupertinoActivityIndicator(radius: 16, color: AppTheme.caramelBrown),
+          CupertinoActivityIndicator(radius: 16, color: AppTheme.slateGray),
           SizedBox(height: 20),
           Text(
             'Syncing with Store…',
@@ -256,7 +256,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
             ),
             const SizedBox(height: 32),
             CupertinoButton(
-              color: AppTheme.caramelBrown,
+              color: AppTheme.slateGray,
               onPressed: () {
                 _fetchOfferings();
                 _fetchToken5();
@@ -292,15 +292,15 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
           Container(
             width: 80, height: 80,
             decoration: BoxDecoration(
-              color: AppTheme.caramelBrown.withOpacity(0.1),
+              color: AppTheme.slateGray.withOpacity(0.1),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.caramelBrown.withOpacity(0.3), width: 1.5),
+              border: Border.all(color: AppTheme.slateGray.withOpacity(0.3), width: 1.5),
             ),
-            child: const Icon(Icons.local_cafe_rounded, size: 40, color: AppTheme.caramelBrown),
+            child: const Icon(Icons.local_cafe_rounded, size: 40, color: AppTheme.slateGray),
           ),
           const SizedBox(height: 24),
           const Text(
-            'Cafe AI Premium',
+            'Exterior AI Premium',
             style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
@@ -313,7 +313,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
           const SizedBox(height: 40),
 
           _sectionTitle('Premium Features'),
-          _feature(CupertinoIcons.infinite, 'Unlimited Cafe generations'),
+          _feature(CupertinoIcons.infinite, 'Unlimited Exterior generations'),
           _feature(CupertinoIcons.paintbrush, 'Access all 50+ Modern & Classic styles'),
           _feature(CupertinoIcons.photo_fill, 'High-resolution UHD exports'),
           _feature(CupertinoIcons.bolt_fill, 'Priority AI Rendering'),
@@ -368,7 +368,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
             child: SizedBox(
               width: double.infinity, height: 54,
               child: CupertinoButton(
-                color: AppTheme.caramelBrown,
+                color: AppTheme.slateGray,
                 borderRadius: BorderRadius.circular(16),
                 onPressed: () => _buyPackage(pkg),
                 child: const Text('Start Yearly Subscription', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
@@ -395,7 +395,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Icon(icon, color: AppTheme.caramelBrown, size: 18),
+          Icon(icon, color: AppTheme.slateGray, size: 18),
           const SizedBox(width: 14),
           Expanded(child: Text(text, style: const TextStyle(color: Colors.white70, fontSize: 14))),
         ],
@@ -411,7 +411,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.05),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.caramelBrown.withOpacity(0.2)),
+        border: Border.all(color: AppTheme.slateGray.withOpacity(0.2)),
       ),
       child: Row(
         children: [
@@ -426,7 +426,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
           ),
           CupertinoButton(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            color: AppTheme.caramelBrown,
+            color: AppTheme.slateGray,
             borderRadius: BorderRadius.circular(10),
             onPressed: isBusy ? null : () => _buyPackage(pkg),
             child: isBusy ? const CupertinoActivityIndicator(color: Colors.black) : Text(pkg.storeProduct.priceString, style: const TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold)),
@@ -446,7 +446,7 @@ class _CafeAIPaywallState extends State<CafeAIPaywall>
       ),
       child: Row(
         children: [
-          const Icon(CupertinoIcons.cube_box, color: AppTheme.caramelBrown, size: 28),
+          const Icon(CupertinoIcons.cube_box, color: AppTheme.slateGray, size: 28),
           const SizedBox(width: 14),
           const Expanded(
             child: Column(

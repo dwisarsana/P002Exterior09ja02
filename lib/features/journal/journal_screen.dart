@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:coffee_ai/core/constants.dart';
-import 'package:coffee_ai/mock/mock_history.dart';
-import 'package:coffee_ai/features/result/result_screen.dart';
-import 'package:coffee_ai/widgets/warm_glass_container.dart';
+import 'package:exterior_ai/core/constants.dart';
+import 'package:exterior_ai/mock/mock_history.dart';
+import 'package:exterior_ai/features/result/result_screen.dart';
+import 'package:exterior_ai/widgets/warm_glass_container.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:dio/dio.dart';
@@ -120,7 +120,7 @@ class _JournalScreenState extends State<JournalScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Coffee Journal',
+          'Exterior Journal',
           style: theme.textTheme.displayMedium?.copyWith(fontSize: 24),
         ),
         centerTitle: false,
@@ -291,7 +291,7 @@ class _JournalScreenState extends State<JournalScreen> {
       final temp = await getTemporaryDirectory();
       final path = '${temp.path}/share_${DateTime.now().millisecondsSinceEpoch}.jpg';
       await File(path).writeAsBytes(response.data);
-      await Share.shareXFiles([XFile(path)], text: 'My Cafe AI Redesign! ☕');
+      await Share.shareXFiles([XFile(path)], text: 'My Exterior AI Redesign! 🏠');
     } catch (_) {}
   }
 

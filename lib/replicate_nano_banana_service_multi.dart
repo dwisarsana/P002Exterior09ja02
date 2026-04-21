@@ -66,7 +66,7 @@ class GenerationConfig {
   );
 
   /// Preset: Balanced - preserves layout but allows material changes.
-  /// Default for coffeeshop redesign.
+  /// Default for exteriorshop redesign.
   factory GenerationConfig.balanced() => const GenerationConfig(
     structureStrength: 0.92,
     imageStrength: 0.85,
@@ -112,14 +112,14 @@ class ReplicateNanoBananaService {
   final _client = http.Client();
   final SafePromptFilter _filter;
 
-  /// Builds an optimized prompt for coffeeshop image-to-image generation.
+  /// Builds an optimized prompt for exteriorshop image-to-image generation.
   ///
   /// The prompt is constructed to:
   /// 1. Explicitly preserve room structure, perspective, and dimensions
   /// 2. Only modify the specified materials/finishes
   /// 3. Maintain lighting consistency with the original photo
   /// 4. Keep the same camera angle and composition
-  static String buildCoffeeshopPrompt({
+  static String buildExteriorPrompt({
     required Map<String, dynamic> config,
     Map<String, dynamic>? layoutConfig,
   }) {
@@ -127,7 +127,7 @@ class ReplicateNanoBananaService {
 
     // ── Structure Preservation Prefix ──
     parts.add(
-      'Transform this existing coffeeshop photo while preserving the exact same '
+      'Transform this existing exteriorshop photo while preserving the exact same '
       'room structure, dimensions, camera angle, perspective, window positions, '
       'and spatial layout.',
     );
@@ -245,9 +245,9 @@ class ReplicateNanoBananaService {
 
     // ── Quality & Consistency Suffix ──
     parts.add(
-      'Professional interior photography of a beautiful coffeeshop, '
+      'Professional exterior photography of a beautiful house/building, '
       'photorealistic result, consistent lighting and shadows, high resolution, 8K quality, '
-      'maintaining exact same room proportions and architecture.',
+      'maintaining exact same building proportions and architecture.',
     );
 
     return parts.join(' ');
@@ -305,9 +305,9 @@ class ReplicateNanoBananaService {
     return 'data:image/jpeg;base64,$b64';
   }
 
-  /// Generates a coffeeshop redesign image using image-to-image transformation.
+  /// Generates a exteriorshop redesign image using image-to-image transformation.
   ///
-  /// [images] - Source coffeeshop photo(s) as byte arrays.
+  /// [images] - Source exteriorshop photo(s) as byte arrays.
   /// [prompt] - Text description of desired changes.
   /// [config] - Generation parameters controlling similarity to original.
   Future<String?> generateMultiBytes({
@@ -346,9 +346,9 @@ class ReplicateNanoBananaService {
 
         // Negative prompt to prevent unwanted changes
         'negative_prompt':
-            'different room, different angle, different perspective, '
-            'different layout, distorted walls, warped architecture, '
-            'different window positions, different room size, '
+            'different building, different angle, different perspective, '
+            'different structure, distorted walls, warped architecture, '
+            'different window positions, different building size, '
             'cartoon, illustration, painting, sketch, drawing, '
             'blurry, low quality, artifacts, watermark, text',
 

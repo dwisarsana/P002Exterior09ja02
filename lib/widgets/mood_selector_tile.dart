@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import '../mock/mock_moods.dart';
 
 class MoodSelectorTile extends StatelessWidget {
-  final CafeMood mood;
+  final ExteriorMood mood;
   final bool isSelected;
   final VoidCallback onTap;
 
