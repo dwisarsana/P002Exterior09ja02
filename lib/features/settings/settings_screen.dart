@@ -6,8 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:coffee_ai/src/constant.dart';
-import 'package:coffee_ai/widgets/warm_glass_container.dart';
+import 'package:exterior_ai/src/constant.dart';
+import 'package:exterior_ai/widgets/warm_glass_container.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -231,7 +231,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const Gap(40),
           Center(
             child: Text(
-              'Cafe AI',
+              'Exterior AI',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.4),
               ),

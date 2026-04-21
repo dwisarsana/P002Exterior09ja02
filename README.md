@@ -1,4 +1,4 @@
-# coffee_ai
+# exterior_ai
 
 A new Flutter project.
 

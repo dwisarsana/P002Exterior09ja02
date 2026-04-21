@@ -1,5 +1,5 @@
 // lib/src/constant.dart
-// RevenueCat + helper premium for Cafe AI (iOS + Android ready)
+// RevenueCat + helper premium for Exterior AI (iOS + Android ready)
 
 import 'dart:async';
 import 'dart:io';
@@ -18,12 +18,12 @@ const googleApiKey = 'googl_api_key'; // Android (Play Store)
 const amazonApiKey = 'amazon_api_key'; // Android (Amazon)
 const appleApiKey = 'appl_ihUnbEglXpYIlPijZphBHSUZNVO'; // iOS
 
-const appId = 'appkit7119798'; // Cafe AI identifier
+const appId = 'appkit7119798'; // Exterior AI identifier
 
-const entitlementKey = 'coffee';
+const entitlementKey = 'exterior';
 const int kPremiumDailyLimit = 10;
 
-const tokenPack5Id = 'ai.coffee.token5';
+const tokenPack5Id = 'ai.exterior.token5';
 const String kToken5ProductId = tokenPack5Id;
 
 const String kPrivacyPolicyUrl = 'https://appsbylily.com/privacy.html';
@@ -39,7 +39,7 @@ ValueListenable<int> get tokenBalanceListenable => _tokenBalance;
 StreamSubscription<int>? _tokenSubscription;
 
 // =================== TOTAL GENERATION COUNT ===================
-const String _kTotalGenerationKey = 'cafe_ai_total_generations';
+const String _kTotalGenerationKey = 'exterior_ai_total_generations';
 
 Future<int> getTotalGenerationCount() async {
   final prefs = await SharedPreferences.getInstance();
@@ -53,7 +53,7 @@ Future<void> incrementTotalGenerationCount() async {
 }
 
 // =================== DEVELOPER MODE (Debug Only) ===================
-const String _kDevModeKey = 'cafe_developer_mode_enabled';
+const String _kDevModeKey = 'exterior_developer_mode_enabled';
 bool _devModeEnabled = false;
 
 /// Check if developer mode is enabled (bypasses premium checks for testing)
@@ -122,7 +122,7 @@ Future<void> debugSetFreeUser() async {
 bool _paywallShowing = false;
 const _justPurchasedKey = 'just_purchased_ms';
 const _suppressMinutesAfterPurchase = 10;
-const _kPremiumDailyKeyPrefix = 'cafe_ai_premium_daily_';
+const _kPremiumDailyKeyPrefix = 'exterior_ai_premium_daily_';
 
 // =================== INIT ===================
 Future<void> initRevenueCat() async {
@@ -197,11 +197,11 @@ Future<bool> presentPaywallGuarded(
   _paywallShowing = true;
 
   try {
-    debugPrint('🟢 Opening Cafe AI paywall (forceLoading: $forceLoading)...');
+    debugPrint('🟢 Opening Exterior AI paywall (forceLoading: $forceLoading)...');
     await Navigator.of(context).push(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => CafeAIPaywall(forceLoading: forceLoading),
+        builder: (_) => ExteriorAIPaywall(forceLoading: forceLoading),
       ),
     );
 

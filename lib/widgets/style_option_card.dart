@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:coffee_ai/features/production/production_screen.dart';
+import 'package:exterior_ai/features/production/production_screen.dart';
 
 class StyleOptionCard extends StatelessWidget {
   final StyleOption option;

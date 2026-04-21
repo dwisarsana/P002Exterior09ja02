@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class CafeMood {
+class ExteriorMood {
   final String id;
   final String name;
   final String description;
   final List<Color> gradientColors;
   final String icon;
 
-  const CafeMood({
+  const ExteriorMood({
     required this.id,
     required this.name,
     required this.description,
@@ -16,36 +16,36 @@ class CafeMood {
   });
 }
 
-const List<CafeMood> mockMoods = [
-  CafeMood(
+const List<ExteriorMood> mockMoods = [
+  ExteriorMood(
     id: 'morning',
     name: 'Morning Soft',
     description: 'Gentle, cool morning light.',
     gradientColors: [Color(0xFFE0F7FA), Color(0xFFB2EBF2)],
     icon: '☀️',
   ),
-  CafeMood(
+  ExteriorMood(
     id: 'golden',
     name: 'Golden Hour',
     description: 'Warm, amber sunset glow.',
     gradientColors: [Color(0xFFFFECB3), Color(0xFFFFCC80)],
     icon: '🌅',
   ),
-  CafeMood(
+  ExteriorMood(
     id: 'rainy',
     name: 'Rainy Cozy',
     description: 'Soft, diffused light for reading.',
     gradientColors: [Color(0xFFCFD8DC), Color(0xFF90A4AE)],
     icon: '🌧️',
   ),
-  CafeMood(
+  ExteriorMood(
     id: 'night',
     name: 'Night Lamp',
     description: 'Intimate, warm artificial light.',
     gradientColors: [Color(0xFF3E2723), Color(0xFF5D4037)],
     icon: '💡',
   ),
-  CafeMood(
+  ExteriorMood(
     id: 'sunset',
     name: 'Sunset Romantic',
     description: 'Deep oranges and purples.',

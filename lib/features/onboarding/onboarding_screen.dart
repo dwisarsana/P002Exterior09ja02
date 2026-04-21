@@ -1,11 +1,11 @@
 // lib/features/onboarding/onboarding_screen.dart
-// Cafe AI — Onboarding Screen (Enhanced Survey for User Retention)
+// Exterior AI — Onboarding Screen (Enhanced Survey for User Retention)
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/theme.dart';
-import 'package:coffee_ai/main.dart' show AppShell;
+import 'package:exterior_ai/main.dart' show AppShell;
 import '../../src/constant.dart' show openPaywallFromUserAction;
 
 class OnboardingScreen extends StatefulWidget {
@@ -25,18 +25,18 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   // ── 7 Survey questions for richer personalization + retention ──
   final List<_Question> _questions = [
-    // Q1: Cafe type
+    // Q1: Exterior type
     _Question(
       keyName: 'q_type',
-      title: 'What\'s your cafe layout?',
+      title: 'What\'s your exterior layout?',
       subtitle: 'We\'ll tailor AI designs to fit your space.',
-      icon: Icons.local_cafe_rounded,
+      icon: Icons.local_exterior_rounded,
       accentEmoji: '🏠',
       options: [
         _Option('U-Shaped', Icons.view_quilt_rounded),
         _Option('L-Shaped', Icons.view_comfy_alt_rounded),
         _Option('Galley / Straight', Icons.view_stream_rounded),
-        _Option('Island Cafe', Icons.view_module_rounded),
+        _Option('Island Exterior', Icons.view_module_rounded),
         _Option('Open Plan', Icons.open_in_full_rounded),
       ],
     ),
@@ -45,7 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     _Question(
       keyName: 'q_goal',
       title: 'What\'s your design goal?',
-      subtitle: 'How would you like to transform your cafe?',
+      subtitle: 'How would you like to transform your exterior?',
       icon: Icons.lightbulb_outline_rounded,
       accentEmoji: '✨',
       options: [
@@ -108,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     // Q6: Pain point (retention: problem-aware messaging)
     _Question(
       keyName: 'q_pain',
-      title: 'What\'s your biggest cafe challenge?',
+      title: 'What\'s your biggest exterior challenge?',
       subtitle: 'We\'ll focus on solving this for you.',
       icon: Icons.warning_amber_rounded,
       accentEmoji: '🔧',
@@ -124,16 +124,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     // Q7: Usage frequency (engagement prediction)
     _Question(
       keyName: 'q_usage',
-      title: 'How often do you visit cafes?',
+      title: 'How often do you redesign exteriors?',
       subtitle: 'Helps us design for your lifestyle.',
-      icon: Icons.coffee_rounded,
-      accentEmoji: '☕',
+      icon: Icons.home_rounded,
+      accentEmoji: '🏠',
       options: [
         _Option('Every day', Icons.calendar_today_rounded),
         _Option('A few times a week', Icons.repeat_rounded),
         _Option('Weekends only', Icons.weekend_rounded),
         _Option('Special occasions', Icons.celebration_rounded),
-        _Option('I want to start a cafe', Icons.store_rounded),
+        _Option('I want to design an exterior', Icons.store_rounded),
       ],
     ),
   ];
@@ -227,7 +227,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     final canContinue = _canContinueForPage(_page);
 
     return Scaffold(
-      backgroundColor: AppTheme.espressoBackground,
+      backgroundColor: AppTheme.deepNightBackground,
       body: Stack(
         children: [
           // Background gradient
@@ -238,9 +238,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    AppTheme.caramelBrown.withOpacity(0.06),
-                    AppTheme.espressoBackground,
-                    AppTheme.espressoBackground,
+                    AppTheme.slateGray.withOpacity(0.06),
+                    AppTheme.deepNightBackground,
+                    AppTheme.deepNightBackground,
                   ],
                   stops: const [0, 0.3, 1],
                 ),
@@ -263,11 +263,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(9),
                           border: Border.all(
-                            color: AppTheme.caramelBrown.withOpacity(0.3),
+                            color: AppTheme.slateGray.withOpacity(0.3),
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.caramelBrown.withOpacity(0.15),
+                              color: AppTheme.slateGray.withOpacity(0.15),
                               blurRadius: 12,
                             ),
                           ],
@@ -335,8 +335,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             decoration: BoxDecoration(
                               color: isCompleted || isCurrent
                                   ? (isCurrent
-                                        ? AppTheme.caramelBrown.withOpacity(0.7)
-                                        : AppTheme.caramelBrown)
+                                        ? AppTheme.slateGray.withOpacity(0.7)
+                                        : AppTheme.slateGray)
                                   : Colors.white.withOpacity(0.07),
                               borderRadius: BorderRadius.circular(2),
                             ),
@@ -410,13 +410,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             height: 52,
                             decoration: BoxDecoration(
                               color: canContinue
-                                  ? AppTheme.caramelBrown
+                                  ? AppTheme.slateGray
                                   : Colors.white.withOpacity(0.07),
                               borderRadius: BorderRadius.circular(15),
                               boxShadow: canContinue
                                   ? [
                                       BoxShadow(
-                                        color: AppTheme.caramelBrown.withOpacity(
+                                        color: AppTheme.slateGray.withOpacity(
                                           0.35,
                                         ),
                                         blurRadius: 20,
@@ -467,7 +467,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           if (_isFinalizing)
             Positioned.fill(
               child: Container(
-                color: AppTheme.espressoBackground.withOpacity(0.96),
+                color: AppTheme.deepNightBackground.withOpacity(0.96),
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -476,15 +476,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         width: 72,
                         height: 72,
                         decoration: BoxDecoration(
-                          color: AppTheme.caramelBrown.withOpacity(0.1),
+                          color: AppTheme.slateGray.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: AppTheme.caramelBrown.withOpacity(0.3),
+                            color: AppTheme.slateGray.withOpacity(0.3),
                           ),
                         ),
                         child: const Icon(
                           Icons.auto_awesome_rounded,
-                          color: AppTheme.caramelBrown,
+                          color: AppTheme.slateGray,
                           size: 32,
                         ),
                       ),
@@ -502,7 +502,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       const SizedBox(height: 20),
                       const CupertinoActivityIndicator(
                         radius: 12,
-                        color: AppTheme.caramelBrown,
+                        color: AppTheme.slateGray,
                       ),
                     ],
                   ),
@@ -564,13 +564,13 @@ class _IntroPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.caramelBrown.withOpacity(0.3),
+                  color: AppTheme.slateGray.withOpacity(0.3),
                   blurRadius: 50,
                   spreadRadius: 4,
                 ),
               ],
               border: Border.all(
-                color: AppTheme.caramelBrown.withOpacity(0.25),
+                color: AppTheme.slateGray.withOpacity(0.25),
                 width: 1.5,
               ),
             ),
@@ -582,7 +582,7 @@ class _IntroPage extends StatelessWidget {
           const SizedBox(height: 36),
 
           const Text(
-            'Redesign Your\nCafe with AI',
+            'Redesign Your\nExterior with AI',
             style: TextStyle(
               color: Colors.white,
               fontSize: 34,
@@ -594,7 +594,7 @@ class _IntroPage extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            'Upload a photo and let AI instantly redesign your cafe — from modern minimalism to professional chef styles.',
+            'Upload a photo and let AI instantly redesign your exterior — from modern minimalism to professional chef styles.',
             style: TextStyle(
               color: Colors.white.withOpacity(0.55),
               fontSize: 15.5,
@@ -607,7 +607,7 @@ class _IntroPage extends StatelessWidget {
 
           // Feature rows with accent indicator
           ...[
-            (CupertinoIcons.camera, 'Snap a photo of your cafe'),
+            (CupertinoIcons.camera, 'Snap a photo of your exterior'),
             (CupertinoIcons.wand_stars, 'AI generates stunning designs'),
             (CupertinoIcons.arrow_down_doc, 'Save & share your favorites'),
           ].map(
@@ -623,19 +623,19 @@ class _IntroPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: AppTheme.caramelBrown.withOpacity(0.08),
+              color: AppTheme.slateGray.withOpacity(0.08),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.caramelBrown.withOpacity(0.2)),
+              border: Border.all(color: AppTheme.slateGray.withOpacity(0.2)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.star_rounded, size: 14, color: AppTheme.caramelBrown),
+                Icon(Icons.star_rounded, size: 14, color: AppTheme.slateGray),
                 const SizedBox(width: 6),
                 Text(
-                  '50,000+ cafes redesigned',
+                  '50,000+ exteriors redesigned',
                   style: TextStyle(
-                    color: AppTheme.caramelBrown.withOpacity(0.9),
+                    color: AppTheme.slateGray.withOpacity(0.9),
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
                   ),
@@ -662,11 +662,11 @@ class _IntroFeature extends StatelessWidget {
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: AppTheme.caramelBrown.withOpacity(0.1),
+            color: AppTheme.slateGray.withOpacity(0.1),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppTheme.caramelBrown.withOpacity(0.2)),
+            border: Border.all(color: AppTheme.slateGray.withOpacity(0.2)),
           ),
-          child: Icon(icon, size: 17, color: AppTheme.caramelBrown),
+          child: Icon(icon, size: 17, color: AppTheme.slateGray),
         ),
         const SizedBox(width: 14),
         Text(
@@ -697,14 +697,14 @@ class _NamePage extends StatelessWidget {
             width: 76,
             height: 76,
             decoration: BoxDecoration(
-              color: AppTheme.caramelBrown.withOpacity(0.1),
+              color: AppTheme.slateGray.withOpacity(0.1),
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: AppTheme.caramelBrown.withOpacity(0.25)),
+              border: Border.all(color: AppTheme.slateGray.withOpacity(0.25)),
             ),
             child: const Icon(
               CupertinoIcons.person,
               size: 34,
-              color: AppTheme.caramelBrown,
+              color: AppTheme.slateGray,
             ),
           ),
           const SizedBox(height: 28),
@@ -742,12 +742,12 @@ class _NamePage extends StatelessWidget {
               color: Colors.white.withOpacity(0.05),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: AppTheme.caramelBrown.withOpacity(0.25),
+                color: AppTheme.slateGray.withOpacity(0.25),
                 width: 1.5,
               ),
             ),
             textAlign: TextAlign.center,
-            cursorColor: AppTheme.caramelBrown,
+            cursorColor: AppTheme.slateGray,
           ),
         ],
       ),
@@ -781,14 +781,14 @@ class _QuestionPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: AppTheme.caramelBrown.withOpacity(0.1),
+              color: AppTheme.slateGray.withOpacity(0.1),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppTheme.caramelBrown.withOpacity(0.2)),
+              border: Border.all(color: AppTheme.slateGray.withOpacity(0.2)),
             ),
             child: Text(
               'Question $questionNumber of $totalQuestions',
               style: TextStyle(
-                color: AppTheme.caramelBrown,
+                color: AppTheme.slateGray,
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
@@ -852,11 +852,11 @@ class _QuestionPage extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isSel
-                        ? AppTheme.caramelBrown.withOpacity(0.11)
+                        ? AppTheme.slateGray.withOpacity(0.11)
                         : Colors.white.withOpacity(0.04),
                     border: Border.all(
                       color: isSel
-                          ? AppTheme.caramelBrown
+                          ? AppTheme.slateGray
                           : Colors.white.withOpacity(0.08),
                       width: isSel ? 1.5 : 1,
                     ),
@@ -864,7 +864,7 @@ class _QuestionPage extends StatelessWidget {
                     boxShadow: isSel
                         ? [
                             BoxShadow(
-                              color: AppTheme.caramelBrown.withOpacity(0.12),
+                              color: AppTheme.slateGray.withOpacity(0.12),
                               blurRadius: 12,
                               offset: const Offset(0, 3),
                             ),
@@ -880,7 +880,7 @@ class _QuestionPage extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           color: isSel
-                              ? AppTheme.caramelBrown.withOpacity(0.18)
+                              ? AppTheme.slateGray.withOpacity(0.18)
                               : Colors.white.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(11),
                         ),
@@ -888,7 +888,7 @@ class _QuestionPage extends StatelessWidget {
                           option.icon,
                           size: 19,
                           color: isSel
-                              ? AppTheme.caramelBrown
+                              ? AppTheme.slateGray
                               : Colors.white.withOpacity(0.4),
                         ),
                       ),
@@ -915,12 +915,12 @@ class _QuestionPage extends StatelessWidget {
                         height: 22,
                         decoration: BoxDecoration(
                           color: isSel
-                              ? AppTheme.caramelBrown
+                              ? AppTheme.slateGray
                               : Colors.transparent,
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: isSel
-                                ? AppTheme.caramelBrown
+                                ? AppTheme.slateGray
                                 : Colors.white.withOpacity(0.15),
                             width: 1.5,
                           ),

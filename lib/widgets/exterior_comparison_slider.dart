@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 ///
 /// [localBeforeImagePath] — path to local file on device (captured / picked).
 /// [afterImageUrl]        — network URL of the AI-generated result.
-class CafeComparisonSlider extends StatefulWidget {
+class ExteriorComparisonSlider extends StatefulWidget {
   final String localBeforeImagePath;
   final String afterImageUrl;
   final double height;
 
-  const CafeComparisonSlider({
+  const ExteriorComparisonSlider({
     super.key,
     required this.localBeforeImagePath,
     required this.afterImageUrl,
@@ -18,10 +18,10 @@ class CafeComparisonSlider extends StatefulWidget {
   });
 
   @override
-  State<CafeComparisonSlider> createState() => _CafeComparisonSliderState();
+  State<ExteriorComparisonSlider> createState() => _ExteriorComparisonSliderState();
 }
 
-class _CafeComparisonSliderState extends State<CafeComparisonSlider> {
+class _ExteriorComparisonSliderState extends State<ExteriorComparisonSlider> {
   double _position = 0.5;
 
   @override

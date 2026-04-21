@@ -4,14 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:coffee_ai/core/constants.dart';
-import 'package:coffee_ai/core/providers.dart';
-import 'package:coffee_ai/core/theme.dart';
-import 'package:coffee_ai/features/home/home_screen.dart';
-import 'package:coffee_ai/features/journal/journal_screen.dart';
-import 'package:coffee_ai/features/settings/settings_screen.dart';
-import 'package:coffee_ai/features/splash/splash_screen.dart' as feat;
-import 'package:coffee_ai/features/onboarding/onboarding_screen.dart';
+import 'package:exterior_ai/core/constants.dart';
+import 'package:exterior_ai/core/providers.dart';
+import 'package:exterior_ai/core/theme.dart';
+import 'package:exterior_ai/features/home/home_screen.dart';
+import 'package:exterior_ai/features/journal/journal_screen.dart';
+import 'package:exterior_ai/features/settings/settings_screen.dart';
+import 'package:exterior_ai/features/splash/splash_screen.dart' as feat;
+import 'package:exterior_ai/features/onboarding/onboarding_screen.dart';
 
 // Helper for initial theme override
 class _InitialThemeModeNotifier extends ThemeModeNotifier {
@@ -43,20 +43,20 @@ void main() async {
       overrides: [
         themeModeProvider.overrideWith(() => _InitialThemeModeNotifier(isDark ? ThemeMode.dark : ThemeMode.light)),
       ],
-      child: const CoffeeApp(),
+      child: const ExteriorApp(),
     ),
   );
 }
 
-class CoffeeApp extends ConsumerWidget {
-  const CoffeeApp({super.key});
+class ExteriorApp extends ConsumerWidget {
+  const ExteriorApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp(
-      title: 'Coffee AI',
+      title: 'Exterior AI',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
@@ -125,7 +125,7 @@ class _AppShellState extends State<AppShell> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildNavItem(0, Icons.coffee_outlined, Icons.coffee),
+                  _buildNavItem(0, Icons.home_outlined, Icons.home),
                   _buildNavItem(1, Icons.book_outlined, Icons.book),
                   _buildNavItem(2, Icons.settings_outlined, Icons.settings),
                 ],
